@@ -11,10 +11,10 @@ export type Quest = {
 };
 
 const initialQuests: Quest[] = [
-  { id: 1, title: 'Architecture Blueprint', description: 'Foundation & System Design', status: 'completed' },
-  { id: 2, title: 'Neural Network Ignition', description: 'Backend Scaffolding & Database Setup', status: 'active' },
+  { id: 1, title: 'Core Architecture', description: 'Foundation & System Design', status: 'completed' },
+  { id: 2, title: 'Neural Integration', description: 'API & Database Setup', status: 'active' },
   { id: 3, title: 'Symbiote Assembly', description: 'Frontend Component Development', status: 'pending' },
-  { id: 4, title: 'Catalyst Integration', description: 'Connecting Frontend to Backend APIs', status: 'pending' },
+  { id: 4, title: 'Catalyst Link', description: 'AI/ML Model Connection', status: 'pending' },
   { id: 5, title: 'Nexus Deployment', description: 'Final Launch Sequence', status: 'pending' },
 ];
 
