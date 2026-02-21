@@ -1,35 +1,14 @@
 'use client';
 import { useAuthGuard } from '@/hooks/use-auth-guard';
 import { motion } from 'framer-motion';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Dodecahedron, useMatcapTexture } from '@react-three/drei';
-import { useRef } from 'react';
-import type { Mesh } from 'three';
 
-function NeuralNode() {
-  const meshRef = useRef<Mesh>(null!);
-  const [matcap] = useMatcapTexture('C7C0AC_2E2A22_787566_545245');
-
-  useFrame((_state, delta) => {
-    if (meshRef.current) {
-        meshRef.current.rotation.x += delta * 0.1;
-        meshRef.current.rotation.y += delta * 0.2;
-    }
-  });
-
-  return (
-    <Dodecahedron ref={meshRef} args={[1.5]}>
-      <meshMatcapMaterial matcap={matcap} />
-    </Dodecahedron>
-  );
-}
-
-function NeuralNetwork() {
+function NeuralNetworkPlaceholder() {
     return (
-        <Canvas>
-            <NeuralNode />
-            <OrbitControls enableZoom={false} autoRotate autoRotateSpeed={0.5} />
-        </Canvas>
+        <div className="w-full h-full flex items-center justify-center bg-foreground/10 rounded-md">
+            <p className="text-muted-foreground font-mono">
+                [ 3D Neural Topology Viewer Offline ]
+            </p>
+        </div>
     )
 }
 
@@ -46,7 +25,7 @@ function ApexDashboard() {
        <div className="mt-8 p-6 border border-background/20 rounded-md">
             <h3 className="font-bold mb-2">Neural Topology Viewer</h3>
             <div className="h-80 rounded-md overflow-hidden">
-              <NeuralNetwork />
+              <NeuralNetworkPlaceholder />
             </div>
        </div>
     </motion.div>

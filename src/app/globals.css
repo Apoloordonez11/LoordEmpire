@@ -39,25 +39,25 @@
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
   .dark {
-    --background: 0 0% 13%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 10%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 10%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 62 100% 50%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 20%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 20%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 25%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
+    --background: 220 40% 8%;
+    --foreground: 220 20% 90%;
+    --card: 220 30% 12%;
+    --card-foreground: 220 20% 90%;
+    --popover: 220 30% 12%;
+    --popover-foreground: 220 20% 90%;
+    --primary: 180 90% 50%;
+    --primary-foreground: 220 40% 5%;
+    --secondary: 220 25% 20%;
+    --secondary-foreground: 220 20% 90%;
+    --muted: 220 25% 20%;
+    --muted-foreground: 220 15% 60%;
+    --accent: 220 15% 30%;
+    --accent-foreground: 220 20% 95%;
+    --destructive: 0 70% 50%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 25%;
-    --input: 0 0% 25%;
-    --ring: 183 100% 74%;
+    --border: 220 25% 25%;
+    --input: 220 25% 25%;
+    --ring: 180 90% 60%;
     --chart-1: 220 70% 50%;
     --chart-2: 160 60% 45%;
     --chart-3: 30 80% 55%;
@@ -80,5 +80,10 @@
   }
   body {
     @apply bg-background text-foreground;
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+  body::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, and Opera */
   }
 }

@@ -1,28 +1,38 @@
 'use client';
 import { useAuthGuard } from '@/hooks/use-auth-guard';
 import { motion } from 'framer-motion';
+import { GenesisCore } from '@/components/neophyte/GenesisCore';
+import { QuestLog } from '@/components/neophyte/QuestLog';
+import { EmpireMetrics } from '@/components/neophyte/EmpireMetrics';
+import { BottomNav } from '@/components/neophyte/BottomNav';
 
 function NeophyteDashboard() {
     return (
-        <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="border border-white/20 bg-card/30 p-8 rounded-xl shadow-2xl backdrop-blur-md"
-        >
-            <h1 className="text-4xl font-bold text-foreground">Neophyte Control</h1>
-            <p className="text-foreground/80 mt-2 font-inter">Your journey into the LOORD EMPIRE begins here. Observe and learn.</p>
-            <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="border border-primary/20 bg-primary/10 p-6 rounded-lg">
-                    <h3 className="font-bold text-primary">System Status</h3>
-                    <p className="text-foreground/90 mt-2 text-2xl">Nominal</p>
-                </div>
-                <div className="border border-white/20 bg-white/5 p-6 rounded-lg">
-                    <h3 className="font-bold text-foreground/80">Data Streams</h3>
-                    <p className="text-foreground/90 mt-2 text-2xl">All Clear</p>
-                </div>
-            </div>
-        </motion.div>
+        // The main container will allow scrolling, with pan-y to not interfere with horizontal swipes in QuestLog
+        <div className="relative min-h-screen pb-24 md:pb-0 touch-pan-y">
+            <motion.div 
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.8 }}
+                className="flex flex-col items-center gap-12"
+            >
+                <header className="w-full text-center pt-8">
+                    <h1 className="text-4xl font-bold text-foreground">Neophyte Command</h1>
+                    <p className="text-primary/80 mt-2 font-inter">Your Empire-Building Journey Starts Now.</p>
+                </header>
+                
+                <GenesisCore />
+                
+                <div className="w-full h-px max-w-md mx-auto bg-border/30" />
+
+                <QuestLog />
+                
+                <div className="w-full h-px max-w-md mx-auto bg-border/30" />
+
+                <EmpireMetrics />
+            </motion.div>
+            <BottomNav />
+        </div>
     );
 }
 
