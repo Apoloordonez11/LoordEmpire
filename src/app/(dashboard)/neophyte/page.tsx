@@ -62,7 +62,7 @@ function NeophyteDashboard() {
                 className="text-center col-span-1 md:col-span-2 mt-auto pt-8"
             >
                 <Button 
-                    onClick={() => router.push('/catalyst')}
+                    onClick={() => router.push('/neophyte/tech-tree')}
                     size="lg"
                     className="w-full max-w-lg mx-auto h-16 text-lg bg-emerald-500/20 text-emerald-400 border-2 border-emerald-500/80
                                hover:bg-emerald-500/30 hover:text-emerald-300 hover:border-emerald-400

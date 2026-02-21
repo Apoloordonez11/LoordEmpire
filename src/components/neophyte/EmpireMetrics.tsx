@@ -1,6 +1,8 @@
 'use client';
-import { ShieldCheck, Lock } from 'lucide-react';
+import { ShieldCheck, Lock, CheckCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { useEmpireStore } from '@/stores/useEmpireStore';
+import { Progress } from '@/components/ui/progress';
 
 const MetricItem = ({ icon: Icon, label, value }: { icon: React.ElementType, label: string, value: string }) => (
     <motion.div 
@@ -14,12 +16,25 @@ const MetricItem = ({ icon: Icon, label, value }: { icon: React.ElementType, lab
 );
 
 export function EmpireMetrics() {
+    const quests = useEmpireStore((state) => state.quests);
+    const questsCompleted = useEmpireStore((state) => state.questsCompleted);
+    const serverUptime = useEmpireStore((state) => state.serverUptime);
+
+    const completionPercentage = (questsCompleted / quests.length) * 100;
+
     return (
         <div className="w-full">
             <h2 className="text-xl font-bold text-center mb-8 text-foreground">System Telemetry</h2>
             <div className="grid grid-cols-2 gap-4">
-                <MetricItem icon={ShieldCheck} label="Server Uptime" value="99.9%" />
+                <MetricItem icon={ShieldCheck} label="Server Uptime" value={serverUptime} />
                 <MetricItem icon={Lock} label="Data Sovereignty" value="Locked" />
+            </div>
+            <div className="mt-8">
+                <div className="flex justify-between items-center mb-2">
+                    <h3 className="text-sm font-bold text-foreground/90 flex items-center gap-2"><CheckCircle className="w-4 h-4 text-primary" /> Quest Completion</h3>
+                    <span className="text-sm font-mono text-primary">{Math.round(completionPercentage)}%</span>
+                </div>
+                <Progress value={completionPercentage} className="h-2" />
             </div>
         </div>
     );

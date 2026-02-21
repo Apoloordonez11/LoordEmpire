@@ -1,7 +1,6 @@
 'use client';
-import { useNeophyteStore, type Quest } from '@/stores/neophyte-store';
-import { motion, useMotionValue, useTransform } from 'framer-motion';
-import { Check, X } from 'lucide-react';
+import { useEmpireStore, type Quest } from '@/stores/useEmpireStore';
+import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
 const containerVariants = {
@@ -22,18 +21,9 @@ const itemVariants = {
 
 
 function QuestCard({ quest }: { quest: Quest }) {
-    const x = useMotionValue(0);
-    const bgApprove = useTransform(x, [50, 150], ["hsla(var(--primary), 0)", "hsla(var(--primary), 0.5)"]);
-    const bgDeny = useTransform(x, [-50, -150], ["hsla(var(--destructive), 0)", "hsla(var(--destructive), 0.5)"]);
-    const isDraggable = quest.status === 'active';
-
-    const handleDragEnd = (event: any, info: any) => {
-        if (info.offset.x > 100) {
-            console.log('Approved');
-        } else if (info.offset.x < -100) {
-            console.log('Requesting Changes');
-        }
-    };
+    const advanceQuest = useEmpireStore((state) => state.advanceQuest);
+    const isClickable = quest.status === 'pending' || quest.status === 'active';
+    const hasActiveQuest = useEmpireStore(state => state.quests.some(q => q.status === 'active'));
 
     const statusStyles = {
         completed: 'border-primary text-primary/80 bg-primary/10',
@@ -46,34 +36,34 @@ function QuestCard({ quest }: { quest: Quest }) {
         active: 'border-accent bg-accent animate-ping-slow',
         pending: 'border-muted/50 bg-background'
     };
+    
+    const getIsClickable = () => {
+        if(quest.status === 'active') return true;
+        if(quest.status === 'pending' && !hasActiveQuest) return true;
+        return false;
+    }
 
     return (
         <motion.div variants={itemVariants} className="w-full flex items-center gap-4">
             <div className={cn("w-4 h-4 rounded-full border-2 z-10", timelineNodeStyles[quest.status])} />
-            <div className="relative flex-1">
-                 <motion.div style={{ background: bgApprove }} className="absolute inset-0 rounded-lg flex items-center justify-start pl-4 text-primary-foreground"><Check/></motion.div>
-                 <motion.div style={{ background: bgDeny }} className="absolute inset-0 rounded-lg flex items-center justify-end pr-4 text-destructive-foreground"><X/></motion.div>
-                <motion.div
-                    drag={isDraggable ? "x" : false}
-                    dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }}
-                    style={{ x }}
-                    onDragEnd={handleDragEnd}
-                    className={cn(
-                        "relative p-4 bg-card/80 rounded-lg border touch-pan-y",
-                        isDraggable && "cursor-grab active:cursor-grabbing",
-                        statusStyles[quest.status]
-                    )}
-                >
-                    <p className="font-bold">{quest.title}</p>
-                    <p className="text-sm text-foreground/70">{quest.description}</p>
-                </motion.div>
-            </div>
+            <motion.div
+                onClick={() => getIsClickable() && advanceQuest(quest.id)}
+                whileTap={getIsClickable() ? { scale: 0.97 } : {}}
+                className={cn(
+                    "relative flex-1 p-4 bg-card/80 rounded-lg border",
+                    getIsClickable() ? "cursor-pointer" : "cursor-not-allowed opacity-60",
+                    statusStyles[quest.status]
+                )}
+            >
+                <p className="font-bold">{quest.title}</p>
+                <p className="text-sm text-foreground/70">{quest.description}</p>
+            </motion.div>
         </motion.div>
     );
 }
 
 export function QuestLog() {
-    const quests = useNeophyteStore((state) => state.quests);
+    const quests = useEmpireStore((state) => state.quests);
 
     return (
         <div className="w-full max-w-md mx-auto">
