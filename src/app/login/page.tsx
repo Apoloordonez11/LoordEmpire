@@ -1,11 +1,13 @@
 'use client';
 
 import * as React from 'react';
+import { Suspense } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import * as z from 'zod';
 import { motion, AnimatePresence } from 'framer-motion';
 import { AlertTriangle, Github, Loader2 } from 'lucide-react';
+import { useSearchParams } from 'next/navigation';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -28,10 +30,27 @@ const formSchema = z.object({
   password: z.string().min(6, { message: 'Password must be at least 6 characters.' }),
 });
 
-export default function LoginPage() {
+
+export default function LoginPageWrapper() {
+  return (
+    <Suspense fallback={
+        <div className="flex min-h-screen items-center justify-center p-4">
+            <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        </div>
+    }>
+      <LoginPage />
+    </Suspense>
+  );
+}
+
+
+function LoginPage() {
   useAuthRedirect();
   const router = useRouter();
   const { toast } = useToast();
+  const searchParams = useSearchParams();
+  const tier = searchParams.get('tier');
+
   const [isLoading, setIsLoading] = React.useState(false);
   const [isGitHubLoading, setIsGitHubLoading] = React.useState(false);
   
@@ -43,9 +62,21 @@ export default function LoginPage() {
     defaultValues: { email: '', password: '' },
   });
 
+  const TIER_NAMES: { [key: string]: string } = {
+    neophyte: 'Neophyte',
+    catalyst: 'Catalyst',
+    symbiote: 'Symbiote',
+    apex: 'Apex',
+    nexus: 'Nexus'
+  };
+
+  const subtitle = tier && TIER_NAMES[tier] 
+    ? `AUTHENTICATE TO INITIALIZE YOUR ${TIER_NAMES[tier].toUpperCase()} INFRASTRUCTURE`
+    : 'AGI Infrastructure Command & Control';
+
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true);
-    const { error } = await signInWithCredentials(values);
+    const { error } = await signInWithCredentials(values, tier);
     if (error) {
       toast({
         variant: 'destructive',
@@ -64,7 +95,7 @@ export default function LoginPage() {
 
   async function handleGitHubSignIn() {
     setIsGitHubLoading(true);
-    const { error } = await signInWithGithub();
+    const { error } = await signInWithGithub(tier);
     if (error) {
       toast({
         variant: 'destructive',
@@ -98,7 +129,7 @@ export default function LoginPage() {
         <div className="flex flex-col items-center justify-center text-center">
           <Logo onClick={handleLogoClick} className="cursor-pointer" />
           <h1 className="mt-4 text-3xl font-bold tracking-tight text-foreground">LOORD EMPIRE</h1>
-          <p className="mt-2 text-muted-foreground">AGI Infrastructure Command & Control</p>
+          <p className="mt-2 text-muted-foreground">{subtitle}</p>
         </div>
 
         <div className="rounded-lg border border-border/50 bg-card/50 p-8 shadow-2xl backdrop-blur-lg">

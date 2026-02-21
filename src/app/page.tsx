@@ -122,7 +122,7 @@ export default function GenesisHomePage() {
           <div className="max-w-4xl">
             <h2 className="text-2xl md:text-4xl font-bold text-slate-200 mb-8">La élite tecnológica ya no es un club cerrado por el capital, sino por la visión. ¿Estás listo para trascender?</h2>
             <Button
-                onClick={() => router.push('/login')}
+                onClick={() => router.push('/select-tier')}
                 size="lg"
                 className="text-lg font-bold bg-cyan-500/90 text-black hover:bg-cyan-400 rounded-full px-10 py-6 shadow-[0_0_20px_hsl(var(--primary)/0.8)] hover:shadow-[0_0_30px_hsl(var(--primary))] transition-all duration-300"
             >

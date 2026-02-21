@@ -13,7 +13,7 @@ import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
 
 export const githubProvider = new GithubAuthProvider();
 
-export async function signInWithGithub(): Promise<{ user: UserCredential['user'] | null; error: AuthError | null }> {
+export async function signInWithGithub(tier?: string | null): Promise<{ user: UserCredential['user'] | null; error: AuthError | null }> {
   try {
     const result = await signInWithPopup(auth, githubProvider);
     const user = result.user;
@@ -23,7 +23,7 @@ export async function signInWithGithub(): Promise<{ user: UserCredential['user']
         email: user.email,
         displayName: user.displayName,
         photoURL: user.photoURL,
-        tier: 'neophyte',
+        tier: tier || 'neophyte',
         status: 'initializing',
         createdAt: serverTimestamp()
       }, { merge: true });
@@ -34,7 +34,7 @@ export async function signInWithGithub(): Promise<{ user: UserCredential['user']
   }
 }
 
-export async function signInWithCredentials(data: FieldValues): Promise<{ user: UserCredential['user'] | null; error: AuthError | null }> {
+export async function signInWithCredentials(data: FieldValues, tier?: string | null): Promise<{ user: UserCredential['user'] | null; error: AuthError | null }> {
     try {
         const userCredential = await createUserWithEmailAndPassword(auth, data.email, data.password);
         console.log(`Created test user: ${data.email}`);
@@ -43,7 +43,7 @@ export async function signInWithCredentials(data: FieldValues): Promise<{ user: 
         const clientRef = doc(db, 'clients', user.uid);
         setDoc(clientRef, {
           email: user.email,
-          tier: 'neophyte',
+          tier: tier || 'neophyte',
           status: 'initializing',
           createdAt: serverTimestamp()
         }, { merge: true });
@@ -54,6 +54,11 @@ export async function signInWithCredentials(data: FieldValues): Promise<{ user: 
         if (authError.code === 'auth/email-already-in-use') {
             try {
                 const userCredential = await signInWithEmailAndPassword(auth, data.email, data.password);
+                const user = userCredential.user;
+                if (tier) {
+                    const clientRef = doc(db, 'clients', user.uid);
+                    setDoc(clientRef, { tier: tier }, { merge: true });
+                }
                 return { user: userCredential.user, error: null };
             } catch (signInError) {
                 return { user: null, error: signInError as AuthError };
