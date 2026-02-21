@@ -14,7 +14,7 @@ function NeophyteDashboard() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.8 }}
-                className="flex flex-col items-center gap-12"
+                className="flex flex-col items-center gap-12 p-4"
             >
                 <header className="w-full text-center pt-8">
                     <h1 className="text-4xl font-bold text-foreground">Neophyte Command</h1>
@@ -23,13 +23,13 @@ function NeophyteDashboard() {
                 
                 <GenesisCore />
                 
-                <div className="w-full h-px max-w-md mx-auto bg-border/30" />
-
-                <QuestLog />
+                <div className="w-full max-w-lg p-6 rounded-2xl border border-white/10 bg-black/20 backdrop-blur-lg">
+                    <QuestLog />
+                </div>
                 
-                <div className="w-full h-px max-w-md mx-auto bg-border/30" />
-
-                <EmpireMetrics />
+                <div className="w-full max-w-lg p-6 rounded-2xl border border-white/10 bg-black/20 backdrop-blur-lg">
+                   <EmpireMetrics />
+                </div>
             </motion.div>
             <BottomNav />
         </div>

@@ -1,36 +1,58 @@
 'use client';
+import { Suspense, useRef, useState } from 'react';
+import { Canvas, useFrame } from '@react-three/fiber';
+import { Icosahedron, PointLight } from '@react-three/drei';
 import { motion } from 'framer-motion';
-import { useState } from 'react';
+import type { Mesh } from 'three';
 
-export function GenesisCore() {
-  const [tapped, setTapped] = useState(false);
+function Core3D() {
+  const meshRef = useRef<Mesh>(null!);
+  const [isTapped, setIsTapped] = useState(false);
+
+  useFrame((state, delta) => {
+    const speed = isTapped ? 4 : 0.2;
+    meshRef.current.rotation.y += delta * speed;
+    meshRef.current.rotation.x += delta * speed * 0.5;
+  });
 
   const handleTap = () => {
-    setTapped(true);
-    setTimeout(() => setTapped(false), 300);
+    setIsTapped(true);
+    setTimeout(() => setIsTapped(false), 200);
   };
 
   return (
-    <div className="flex justify-center items-center my-8">
-      <motion.div
-        onTap={handleTap}
-        animate={{ scale: tapped ? [1, 1.2, 1] : 1 }}
-        transition={{ duration: 0.3 }}
-        className="relative w-48 h-48 rounded-full cursor-pointer"
-        style={{ touchAction: 'none' }}
-      >
-        {/* Outer Glow */}
-        <div className="absolute inset-0 bg-primary/30 rounded-full blur-2xl animate-pulse" />
-        {/* Core */}
-        <div className="absolute inset-2 bg-background rounded-full border-2 border-primary/50 flex items-center justify-center">
-           <div className="w-40 h-40 bg-card rounded-full border-2 border-accent/30 overflow-hidden">
-               <div className="w-full h-full relative">
-                    <div className="absolute top-0 left-1/2 w-1/2 h-1/2 bg-primary/20 rounded-full -translate-x-1/2 blur-xl"/>
-                    <div className="absolute bottom-0 left-0 w-2/3 h-2/3 bg-accent/10 rounded-full blur-lg"/>
-               </div>
-           </div>
-        </div>
-      </motion.div>
+    <group onClick={handleTap}>
+        <motion.mesh
+            ref={meshRef}
+            animate={{ scale: isTapped ? [1, 1.3, 1] : 1 }}
+            transition={{ duration: 0.3 }}
+        >
+            <Icosahedron args={[2, 4]}>
+                <meshStandardMaterial
+                    color="hsl(210 100% 80%)"
+                    metalness={0.6}
+                    roughness={0.2}
+                    wireframe
+                />
+            </Icosahedron>
+        </motion.mesh>
+        <PointLight position={[0, 0, 0]} intensity={150} color="hsl(var(--primary))" distance={5} />
+    </group>
+  );
+}
+
+
+export function GenesisCore() {
+  return (
+    <div className="flex justify-center items-center h-56 w-full cursor-pointer" style={{ touchAction: 'none' }}>
+        <Suspense fallback={
+             <div className="w-48 h-48 rounded-full bg-primary/10 animate-pulse" />
+        }>
+            <Canvas camera={{ position: [0, 0, 5.5] }}>
+                <ambientLight intensity={0.2} />
+                <Core3D />
+            </Canvas>
+        </Suspense>
     </div>
   );
 }

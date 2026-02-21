@@ -11,11 +11,11 @@ export type Quest = {
 };
 
 const initialQuests: Quest[] = [
-  { id: 1, title: 'Phase 1: Foundation', description: 'UI/UX Architecture & System Design', status: 'completed' },
-  { id: 2, title: 'Phase 2: Ignition', description: 'Backend Scaffolding & Database Setup', status: 'active' },
-  { id: 3, title: 'Phase 3: Assembly', description: 'Frontend Component Development', status: 'pending' },
-  { id: 4, title: 'Phase 4: Integration', description: 'Connecting Frontend to Backend APIs', status: 'pending' },
-  { id: 5, title: 'Phase 5: Deployment', description: 'Final Launch Sequence', status: 'pending' },
+  { id: 1, title: 'Architecture Blueprint', description: 'Foundation & System Design', status: 'completed' },
+  { id: 2, title: 'Neural Network Ignition', description: 'Backend Scaffolding & Database Setup', status: 'active' },
+  { id: 3, title: 'Symbiote Assembly', description: 'Frontend Component Development', status: 'pending' },
+  { id: 4, title: 'Catalyst Integration', description: 'Connecting Frontend to Backend APIs', status: 'pending' },
+  { id: 5, title: 'Nexus Deployment', description: 'Final Launch Sequence', status: 'pending' },
 ];
 
 interface NeophyteState {
